@@ -6,7 +6,7 @@ services:
     image: taipy-tensorflow-app
     container_name: ml-gui-app
     ports:
-      - "5000:5000"
+      - "${PORT:-5000}:5000"
     volumes:
       - .:/app
     environment:
