@@ -16,7 +16,8 @@ class_names = {
     9: 'truck',
 }
 
-model = models.load_model("baseline_mariya.h5")
+"load model from .env MODEL_LOAD variable if it exists, otherwise load the default model"
+model = models.load_model(os.getenv("MODEL_LOAD") or "baseline_mariya.h5")
 
 def predict_image(model, path_to_img):
     try:
