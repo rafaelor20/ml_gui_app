@@ -1,0 +1,15 @@
+services:
+  ml-gui-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: taipy-tensorflow-app
+    container_name: ml-gui-app
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
