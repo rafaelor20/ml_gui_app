@@ -1,0 +1,37 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: taipy-tensorflow-app
+    container_name: ml-gui-app-trainer
+    command: ["python", "train.py"]
+    volumes:
+      - .:/app
+      # Persist downloaded CIFAR-10 dataset across runs
+      - keras_cache:/root/.keras
+    environment:
+      # --- Model Paths ---
+      # Leave empty to train from scratch, or set to e.g. baseline_mariya.h5 to fine-tune
+      BASE_MODEL_PATH: ${BASE_MODEL_PATH:-}
+      # Output file path for the trained model (.h5 or .keras)
+      OUTPUT_MODEL_PATH: ${OUTPUT_MODEL_PATH:-baseline_retrained.h5}
+
+      # --- Training Hyperparameters ---
+      EPOCHS: ${EPOCHS:-10}
+      BATCH_SIZE: ${BATCH_SIZE:-32}
+      LEARNING_RATE: ${LEARNING_RATE:-0.001}
+      VALIDATION_SPLIT: ${VALIDATION_SPLIT:-0.1}
+
+      # --- Testing / Fast Iteration ---
+      # Limit training samples for quick smoke tests (0 = full 50,000 CIFAR-10 dataset)
+      MAX_TRAIN_SAMPLES: ${MAX_TRAIN_SAMPLES:-0}
+      # Seed for reproducible runs
+      RANDOM_SEED: ${RANDOM_SEED:-42}
+
+      # --- Runtime ---
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+
+volumes:
+  keras_cache:
