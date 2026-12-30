@@ -2,6 +2,7 @@ from taipy.gui import Gui
 from tensorflow.keras import models
 from PIL import Image
 import numpy as np
+import os
 
 class_names = {
     0: 'airplane',
